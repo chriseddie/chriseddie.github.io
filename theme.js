@@ -1,30 +1,30 @@
 (function () {
 	var saved = null;
 	try { saved = localStorage.getItem("theme"); } catch (e) {}
-	if (saved === "light") {
-		document.documentElement.setAttribute("data-theme", "light");
+	if (saved === "dark") {
+		document.documentElement.setAttribute("data-theme", "dark");
 	}
 
 	function syncThemeColor() {
-		var light = document.documentElement.getAttribute("data-theme") === "light";
+		var dark = document.documentElement.getAttribute("data-theme") === "dark";
 		var meta = document.querySelector('meta[name="theme-color"]');
 		if (!meta) {
 			meta = document.createElement("meta");
 			meta.name = "theme-color";
 			document.head.appendChild(meta);
 		}
-		meta.content = light ? "#ECEEF1" : "#191919";
+		meta.content = dark ? "#191919" : "#ECEEF1";
 	}
 
 	function toggleTheme() {
 		var root = document.documentElement;
-		var toLight = root.getAttribute("data-theme") !== "light";
-		if (toLight) {
-			root.setAttribute("data-theme", "light");
+		var toDark = root.getAttribute("data-theme") !== "dark";
+		if (toDark) {
+			root.setAttribute("data-theme", "dark");
 		} else {
 			root.removeAttribute("data-theme");
 		}
-		try { localStorage.setItem("theme", toLight ? "light" : "dark"); } catch (e) {}
+		try { localStorage.setItem("theme", toDark ? "dark" : "light"); } catch (e) {}
 		syncThemeColor();
 	}
 

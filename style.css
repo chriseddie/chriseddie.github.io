@@ -7,20 +7,6 @@
 }
 
 :root {
-	--bg: #191919;
-	--card: #202020;
-	--text: #CFCFCF;
-	--strong: #EDEDED;
-	--muted: #848484;
-	--muted-hdr: #9B9B9B;
-	--border: #313131;
-	--accent: #2BA6E8;
-	--card-border: #2C2C2C;
-	--card-shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 16px 40px -12px rgba(0, 0, 0, .5);
-	--contact-opacity: .7;
-}
-
-[data-theme="light"] {
 	--bg: #ECEEF1;
 	--card: #fff;
 	--text: #39464f;
@@ -32,6 +18,20 @@
 	--card-border: rgba(0, 0, 0, .04);
 	--card-shadow: 0 1px 2px rgba(16, 24, 40, .04), 0 16px 40px -12px rgba(16, 24, 40, .1);
 	--contact-opacity: .5;
+}
+
+[data-theme="dark"] {
+	--bg: #191919;
+	--card: #202020;
+	--text: #CFCFCF;
+	--strong: #EDEDED;
+	--muted: #848484;
+	--muted-hdr: #9B9B9B;
+	--border: #313131;
+	--accent: #2BA6E8;
+	--card-border: #2C2C2C;
+	--card-shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 16px 40px -12px rgba(0, 0, 0, .5);
+	--contact-opacity: .7;
 }
 
 html {
@@ -321,27 +321,15 @@ a:hover .logo {
 /* Every themed logo has a dedicated dark-mode file in images/dark/
    (same filename). Dark mode swaps the file in; light mode uses the
    original. Edit images/dark/* to change how a logo looks on dark. */
-img[src$="/alchemy.webp"] { content: url("images/dark/alchemy.webp"); }
-img[src$="/amazon.svg"] { content: url("images/dark/amazon.svg"); }
-img[src$="/amazoncom.svg"] { content: url("images/dark/amazoncom.svg"); }
-img[src$="/back.svg"] { content: url("images/dark/back.svg"); }
-img[src$="/cbtnuggets.svg"] { content: url("images/dark/cbtnuggets.svg"); }
-img[src$="/google.svg"] { content: url("images/dark/google.svg"); }
-img[src$="/musicians.png"] { content: url("images/dark/musicians.png"); }
-img[src$="/netflix.svg"] { content: url("images/dark/netflix.svg"); }
-img[src$="/toothandnail.png"] { content: url("images/dark/toothandnail.png"); }
-
-[data-theme="light"] img[src$="/alchemy.webp"],
-[data-theme="light"] img[src$="/amazon.svg"],
-[data-theme="light"] img[src$="/amazoncom.svg"],
-[data-theme="light"] img[src$="/back.svg"],
-[data-theme="light"] img[src$="/cbtnuggets.svg"],
-[data-theme="light"] img[src$="/google.svg"],
-[data-theme="light"] img[src$="/musicians.png"],
-[data-theme="light"] img[src$="/netflix.svg"],
-[data-theme="light"] img[src$="/toothandnail.png"] {
-	content: normal;
-}
+[data-theme="dark"] img[src$="/alchemy.webp"] { content: url("images/dark/alchemy.webp"); }
+[data-theme="dark"] img[src$="/amazon.svg"] { content: url("images/dark/amazon.svg"); }
+[data-theme="dark"] img[src$="/amazoncom.svg"] { content: url("images/dark/amazoncom.svg"); }
+[data-theme="dark"] img[src$="/back.svg"] { content: url("images/dark/back.svg"); }
+[data-theme="dark"] img[src$="/cbtnuggets.svg"] { content: url("images/dark/cbtnuggets.svg"); }
+[data-theme="dark"] img[src$="/google.svg"] { content: url("images/dark/google.svg"); }
+[data-theme="dark"] img[src$="/musicians.png"] { content: url("images/dark/musicians.png"); }
+[data-theme="dark"] img[src$="/netflix.svg"] { content: url("images/dark/netflix.svg"); }
+[data-theme="dark"] img[src$="/toothandnail.png"] { content: url("images/dark/toothandnail.png"); }
 
 .breadcrumb {
 	padding-bottom: 20px;
@@ -434,11 +422,16 @@ img[src$="/toothandnail.png"] { content: url("images/dark/toothandnail.png"); }
 	justify-content: center;
 	padding: 0;
 	border-radius: 50%;
-	background-color: rgba(255, 255, 255, .04);
+	background-color: rgba(0, 0, 0, .04);
 	-webkit-backdrop-filter: blur(12px);
 	backdrop-filter: blur(12px);
-	border: 1px solid rgba(255, 255, 255, .1);
+	border: 2px solid rgba(0, 0, 0, .1);
 	cursor: pointer;
+}
+
+[data-theme="dark"] .theme-toggle {
+	background-color: rgba(255, 255, 255, .04);
+	border-color: rgba(255, 255, 255, .1);
 }
 
 .theme-toggle svg {
@@ -453,16 +446,16 @@ img[src$="/toothandnail.png"] { content: url("images/dark/toothandnail.png"); }
 	transform: rotate(40deg);
 }
 
-.theme-toggle .icon-moon {
+.theme-toggle .icon-sun {
 	display: none;
 }
 
-[data-theme="light"] .theme-toggle .icon-sun {
-	display: none;
-}
-
-[data-theme="light"] .theme-toggle .icon-moon {
+[data-theme="dark"] .theme-toggle .icon-sun {
 	display: block;
+}
+
+[data-theme="dark"] .theme-toggle .icon-moon {
+	display: none;
 }
 
 .reveal {
@@ -495,8 +488,16 @@ img[src$="/toothandnail.png"] { content: url("images/dark/toothandnail.png"); }
 }
 
 @media (max-width: 600px) {
+	/* Full-bleed card on small screens */
 	.card {
-		margin: 20px 12px;
+		margin: 0;
+		border-radius: 0;
+		border: 0;
+		box-shadow: none;
+	}
+
+	.img-top {
+		border-radius: 0;
 	}
 
 	.flex-item-timeline {
