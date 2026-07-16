@@ -2,15 +2,24 @@
 <html>
 	<head>
 		<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-		<title>Chris Eddie / Product Designer</title>
+		<title>Chris Eddie — Product Designer</title>
 		<meta charset="UTF-8">
-		<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1.0,user-scalable=no;">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<meta name="description" content="Product designer and co-founder of Alchemy RPG. Previously Netflix, Google, and Amazon.">
+		<meta property="og:type" content="website">
+		<meta property="og:title" content="Chris Eddie — Product Designer">
+		<meta property="og:description" content="Product designer and co-founder of Alchemy RPG. Previously Netflix, Google, and Amazon.">
+		<meta property="og:image" content="https://chriseddie.com/images/me.jpg">
+		<meta property="og:url" content="https://chriseddie.com/">
+		<meta name="twitter:card" content="summary_large_image">
+		<link rel="icon" href="favicon.png" type="image/png">
+		<link rel="apple-touch-icon" href="apple-touch-icon.png">
+		<link rel="preload" href="fonts/HankenGrotesk-Variable.woff2" as="font" type="font/woff2" crossorigin>
 		<link rel="stylesheet" href="style.css" type="text/css">
-		<script src="https://use.typekit.net/lrb6oto.js"></script>
-		<script>try{Typekit.load({ async: true });}catch(e){}</script>
+		<script src="theme.js"></script>
 	</head>
 
-	<body onload="today()">
+	<body>
 		<div class="wrap">
 
 			<div class="card home">
@@ -21,10 +30,10 @@
 				</div>
 
 				<div class="content">
-					<p>
+					<p class="intro">
 						Hey, I’m Chris, a Product Designer from Oregon and Co-Founder of <a href="https://alchemyrpg.com">Alchemy RPG</a>. I spend my time building tools that help people tell stories together. Before starting Alchemy, I designed products at Netflix, Google, and Amazon. I’m passionate about building technology that challenges the status quo and creating experiences that are thoughtful, functional, and beautifully simple.</p>
 						<br>
-						<p>
+						<p class="intro">
 							If you'd like to say hello, shoot me an <a href="mailto:hello@chriseddie.com">email</a>.
 						</p>
 
@@ -36,10 +45,10 @@
 				<div class="content">
 					<div class="flex-container">
 					  <div class="flex-item"></div>
-					  <div class="flex-item-timeline"><a href="cbtn.html"><div class="job-circle"></div></a></div>
+					  <div class="flex-item-timeline"><a href="https://alchemyrpg.com"><div class="job-circle"></div></a></div>
 					  <div class="flex-item">
 
-							<a href="alchemyrpg.com"><img class="logo" src="images/alchemy.webp"></a>
+							<a href="https://alchemyrpg.com"><img class="logo" src="images/alchemy.webp"></a>
 							<p>2022 - Present</p>
 							<p>Co-Founder & CEO</p>
 							<p><a href="https://alchemyrpg.com">View work &#187;</a></p>
@@ -242,13 +251,3 @@
 </body>
 </html>
 
-<script>
-		function today()
-		{
-			var day = new Date();
-			var dayNames = new Array ("Sunday", "Monday", "Tuesday", "Wednesday",
-							"Thursday", "Friday", "Saturday");
-			var x = document.getElementById("myDay");
-			x.innerHTML = dayNames[day.getDay()] + "!";
-		}
-		</script>
