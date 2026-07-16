@@ -17,8 +17,6 @@
 	--accent: #2BA6E8;
 	--card-border: #2C2C2C;
 	--card-shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 16px 40px -12px rgba(0, 0, 0, .5);
-	--logo-flip: invert(1) hue-rotate(180deg);
-	--home-blend: multiply;
 	--contact-opacity: .7;
 }
 
@@ -33,8 +31,6 @@
 	--accent: #008fd5;
 	--card-border: rgba(0, 0, 0, .04);
 	--card-shadow: 0 1px 2px rgba(16, 24, 40, .04), 0 16px 40px -12px rgba(16, 24, 40, .1);
-	--logo-flip: none;
-	--home-blend: normal;
 	--contact-opacity: .5;
 }
 
@@ -147,7 +143,6 @@ p {
 
 .home {
 	background-image: url("images/me.jpg");
-	background-blend-mode: var(--home-blend);
 }
 
 .img-top {
@@ -161,23 +156,30 @@ p {
 	width: 100%;
 }
 
+/* padding-top + height must equal 292px — the rendered height of the
+   hero photo (1460x584 at 730px wide) — so the border sits flush on it */
 .name {
 	margin: 0;
 	padding-left: 8%;
 	padding-top: 88px;
-	height: 224px;
+	height: 204px;
 	border-bottom: 1px solid var(--border);
 }
 
+/* The hero photo stays light in both themes, so its text is pinned to
+   fixed dark colors rather than the theme variables it would otherwise
+   inherit as light-on-dark in dark mode. */
 .name h1 {
-	font-size: clamp(2.6rem, 8vw, 3.6rem);
+	font-size: clamp(2.2rem, 6.5vw, 3rem);
 	line-height: 1.05;
 	letter-spacing: -0.035em;
 	margin: 0 0 10px 0;
+	color: #222d34;
 }
 
 .name h2 {
 	margin: 0 0 18px 0;
+	color: #7c8896;
 }
 
 .contacts {
@@ -185,6 +187,10 @@ p {
 	opacity: var(--contact-opacity);
 	padding: 1px 8px 1px 1px;
 	transition: opacity .3s, transform .3s;
+}
+
+.name .contacts {
+	opacity: .5;
 }
 
 .contacts:hover {
@@ -312,14 +318,29 @@ a:hover .logo {
 	height: 24px;
 }
 
-/* Dark-on-transparent logos need flipping to stay visible in dark mode */
-img[src$="/amazon.svg"],
-img[src$="cbtnuggets.svg"],
-img[src$="amazoncom.svg"],
-img[src$="alchemy.webp"],
-img[src$="toothandnail.png"],
-img[src$="back.svg"] {
-	filter: var(--logo-flip);
+/* Every themed logo has a dedicated dark-mode file in images/dark/
+   (same filename). Dark mode swaps the file in; light mode uses the
+   original. Edit images/dark/* to change how a logo looks on dark. */
+img[src$="/alchemy.webp"] { content: url("images/dark/alchemy.webp"); }
+img[src$="/amazon.svg"] { content: url("images/dark/amazon.svg"); }
+img[src$="/amazoncom.svg"] { content: url("images/dark/amazoncom.svg"); }
+img[src$="/back.svg"] { content: url("images/dark/back.svg"); }
+img[src$="/cbtnuggets.svg"] { content: url("images/dark/cbtnuggets.svg"); }
+img[src$="/google.svg"] { content: url("images/dark/google.svg"); }
+img[src$="/musicians.png"] { content: url("images/dark/musicians.png"); }
+img[src$="/netflix.svg"] { content: url("images/dark/netflix.svg"); }
+img[src$="/toothandnail.png"] { content: url("images/dark/toothandnail.png"); }
+
+[data-theme="light"] img[src$="/alchemy.webp"],
+[data-theme="light"] img[src$="/amazon.svg"],
+[data-theme="light"] img[src$="/amazoncom.svg"],
+[data-theme="light"] img[src$="/back.svg"],
+[data-theme="light"] img[src$="/cbtnuggets.svg"],
+[data-theme="light"] img[src$="/google.svg"],
+[data-theme="light"] img[src$="/musicians.png"],
+[data-theme="light"] img[src$="/netflix.svg"],
+[data-theme="light"] img[src$="/toothandnail.png"] {
+	content: normal;
 }
 
 .breadcrumb {
@@ -403,7 +424,7 @@ img[src$="back.svg"] {
 
 .theme-toggle {
 	position: fixed;
-	top: 20px;
+	bottom: 20px;
 	right: 20px;
 	z-index: 10;
 	width: 40px;
@@ -413,10 +434,11 @@ img[src$="back.svg"] {
 	justify-content: center;
 	padding: 0;
 	border-radius: 50%;
-	background-color: var(--card);
-	border: 1px solid var(--border);
+	background-color: rgba(255, 255, 255, .04);
+	-webkit-backdrop-filter: blur(12px);
+	backdrop-filter: blur(12px);
+	border: 1px solid rgba(255, 255, 255, .1);
 	cursor: pointer;
-	transition: background-color .3s, border-color .3s;
 }
 
 .theme-toggle svg {
@@ -483,16 +505,10 @@ img[src$="back.svg"] {
 
 	.name {
 		padding-top: 72px;
-		height: 200px;
+		height: 220px;
 	}
 
 	.name h1 {
-		font-size: clamp(2.1rem, 9vw, 2.6rem);
-	}
-
-	/* Protect the name from the photo on narrow screens */
-	.home {
-		background-image: linear-gradient(to right, var(--card) 30%, transparent 85%),
-			url("images/me.jpg");
+		font-size: clamp(1.9rem, 8vw, 2.2rem);
 	}
 }
