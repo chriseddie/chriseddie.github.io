@@ -1373,9 +1373,13 @@ a:hover .logo {
 .modal-body .grid2 {
 	display: grid;
 	grid-template-columns: 1fr 1fr;
-	gap: 16px;
+	gap: var(--grid2-gap, 16px);
 	align-items: start;
 	margin-bottom: 32px;
+}
+
+.modal-body .grid2.tight {
+	--grid2-gap: 12px;
 }
 
 /* collage: the second image overlaps the first, offset right */
