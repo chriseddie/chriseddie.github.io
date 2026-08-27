@@ -41,13 +41,16 @@
 
 		function load(slug) {
 			if (cache[slug]) return Promise.resolve(cache[slug]);
-			return fetch(slug + ".html").then(function (res) {
+			return fetch(slug + ".html", { cache: "no-cache" }).then(function (res) {
 				if (!res.ok) throw new Error(res.status);
 				return res.text();
 			}).then(function (html) {
 				var doc = new DOMParser().parseFromString(html, "text/html");
 				var card = doc.querySelector(".card");
 				if (!card) throw new Error("no content");
+				// the page's header photo becomes the modal's hero image
+				var top = card.querySelector(".img-top");
+				var header = top ? top.getAttribute("src") : null;
 				// strip standalone-page chrome the modal replaces
 				var junk = card.querySelectorAll(
 					".breadcrumb, .pagenav, .img-top, hr, .back-btn, .back-btn-top");
@@ -56,7 +59,7 @@
 				Array.prototype.forEach.call(card.querySelectorAll("br"), function (el) {
 					if (el.parentElement.tagName !== "P") el.remove();
 				});
-				cache[slug] = card.innerHTML;
+				cache[slug] = { html: card.innerHTML, header: header };
 				return cache[slug];
 			});
 		}
@@ -64,12 +67,23 @@
 		function open(slug, push) {
 			var link = findLink(slug);
 			if (!link) return;
-			load(slug).then(function (html) {
+			load(slug).then(function (data) {
 				var item = link.closest(".tl-item");
 				var logo = item.querySelector(".tl-logo img");
 				var title = item.querySelector(".tl-title");
 				brand.innerHTML = "";
-				if (logo) {
+				if (data.header) {
+					brand.style.setProperty("--brand-img", 'url("' + data.header + '")');
+					brand.classList.add("has-image");
+				} else {
+					brand.style.removeProperty("--brand-img");
+					brand.classList.remove("has-image");
+				}
+				// the header art already carries the branding — only fall back
+				// to the timeline logo/title when a page has no header image
+				if (data.header) {
+					/* header art stands alone */
+				} else if (logo) {
 					brand.appendChild(logo.cloneNode(true));
 				} else if (title) {
 					var t = document.createElement("span");
@@ -77,10 +91,20 @@
 					t.textContent = title.textContent;
 					brand.appendChild(t);
 				}
-				body.innerHTML = html;
+				body.innerHTML = data.html;
+				// innerHTML-inserted <video> needs a nudge to start in some browsers
+				Array.prototype.forEach.call(body.querySelectorAll("video"), function (v) {
+					v.muted = true;
+					v.playsInline = true;
+					addMuteToggle(v);
+					if (!reduced) {
+						var p = v.play();
+						if (p && p.catch) p.catch(function () {});
+					}
+				});
 				// meta line under the page title, reusing the card's meta
 				var meta = item.querySelector(".tl-meta");
-				if (meta) {
+				if (meta && !body.querySelector(".case-meta")) {
 					var m = meta.cloneNode(true);
 					var h1 = body.querySelector("h1");
 					if (h1) h1.insertAdjacentElement("afterend", m);
@@ -125,6 +149,10 @@
 			setModalOrigin(); // exit zoom centers on what's currently visible
 			overlay.classList.remove("open");
 			document.documentElement.classList.remove("modal-open");
+			// stop playback while the modal is closed
+			Array.prototype.forEach.call(body.querySelectorAll("video"), function (v) {
+				v.pause();
+			});
 			setTimeout(function () { overlay.hidden = true; }, 300);
 			if (lastFocus) lastFocus.focus();
 			if (!viaHistory && history.state && history.state.modal) history.back();
@@ -150,6 +178,34 @@
 		}
 	}
 
+
+	// Ghosted mute/unmute control pinned inside each video frame
+	var ICON_OFF = '<svg class="icon-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 12A4.5 4.5 0 0 0 14 7.97v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51A8.8 8.8 0 0 0 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3 3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06a8.94 8.94 0 0 0 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4 9.91 6.09 12 8.18V4z"/></svg>';
+	var ICON_ON = '<svg class="icon-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>';
+
+	function addMuteToggle(v) {
+		var wrap = document.createElement("div");
+		wrap.className = "video-wrap";
+		v.parentNode.insertBefore(wrap, v);
+		wrap.appendChild(v);
+
+		var btn = document.createElement("button");
+		btn.type = "button";
+		btn.className = "video-mute";
+		btn.setAttribute("aria-label", "Unmute video");
+		btn.innerHTML = ICON_OFF + ICON_ON;
+		btn.addEventListener("click", function () {
+			v.muted = !v.muted;
+			btn.classList.toggle("on", !v.muted);
+			btn.setAttribute("aria-label", v.muted ? "Unmute video" : "Mute video");
+			if (v.paused) {
+				var p = v.play();
+				if (p && p.catch) p.catch(function () {});
+			}
+		});
+		wrap.appendChild(btn);
+	}
+
 	/* --- Timeline: gold scroll progress + topbar reveal ----------------- */
 
 	function initTimeline() {
@@ -171,6 +227,14 @@
 			if (hero) {
 				var p = Math.min(window.scrollY / Math.max(hero.offsetHeight, 1), 1);
 				document.body.style.setProperty("--topo-opacity", (1 - p * 0.75).toFixed(3));
+			}
+			// parallax: both fixed layers drift up as the page runs out,
+			// the particles a touch further than the topography behind them
+			if (!reduced) {
+				var maxY = document.documentElement.scrollHeight - window.innerHeight;
+				var far = maxY > 0 ? Math.min(window.scrollY / maxY, 1) : 0;
+				document.body.style.setProperty("--parallax", (-far * 70).toFixed(1) + "px");
+				document.body.style.setProperty("--parallax-far", (-far * 90).toFixed(1) + "px");
 			}
 			var rect = tl.getBoundingClientRect();
 			// the line "paints" up to this viewport height as you scroll

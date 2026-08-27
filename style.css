@@ -529,10 +529,12 @@ a:hover .logo {
    page while content scrolls over them */
 .hero-ambience {
 	position: fixed;
-	inset: 0;
+	left: 0;
+	top: -90px;
 	width: 100%;
-	height: 100%;
+	height: calc(100% + 180px);
 	z-index: -1;
+	transform: translate3d(0, var(--parallax-far, 0px), 0);
 	pointer-events: none;
 }
 
@@ -831,11 +833,16 @@ a:hover .logo {
 .dark-page::before {
 	content: "";
 	position: fixed;
-	inset: 0;
+	left: 0;
+	right: 0;
+	/* overscan so the parallax shift never exposes an edge */
+	top: -90px;
+	bottom: -90px;
 	z-index: -1;
 	background: url("images/topography.webp?v=2") center 62% / cover no-repeat;
 	/* 1 at the top of the page, eased down to .25 past the fold (set by hero.js) */
 	opacity: var(--topo-opacity, 1);
+	transform: translate3d(0, var(--parallax, 0px), 0);
 	pointer-events: none;
 }
 
@@ -966,7 +973,7 @@ a:hover .logo {
 /* Flyout cards load in from the timeline as the gold fill reaches their
    node (.sync is added by hero.js, so cards stay visible without JS) */
 .timeline.sync .tl-card {
-	opacity: 0;
+	opacity: .5;
 	transition: opacity .55s cubic-bezier(.16, 1, .3, 1), transform .55s cubic-bezier(.16, 1, .3, 1);
 }
 
@@ -1032,8 +1039,10 @@ a:hover .logo {
 
 .tl-title {
 	margin: 0 0 12px 0;
-	font-size: 20px;
-	font-weight: 700;
+	font-family: "Nominee", "Hanken Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+	font-size: 24px;
+	font-weight: 950; /* Nominee Black Extended */
+	line-height: 1.15;
 	color: #fff;
 }
 
@@ -1086,6 +1095,18 @@ a:hover .logo {
 	border: 1px solid rgba(255, 255, 255, .2);
 	border-radius: 8px;
 	transition: color .3s, border-color .3s;
+}
+
+/* trailing icon inherits the button's colour, so it goes gold on hover */
+.tl-btn .btn-icon {
+	display: inline-block;
+	width: 12px;
+	height: 12px;
+	margin-left: 8px;
+	vertical-align: -1px;
+	background-color: currentColor;
+	-webkit-mask: url("images/external.svg") center / contain no-repeat;
+	mask: url("images/external.svg") center / contain no-repeat;
 }
 
 .tl-btn:hover {
@@ -1227,16 +1248,26 @@ a:hover .logo {
 	border-bottom-right-radius: 8px;
 }
 
+/* Header art fills the hero band at full strength */
+.modal-brand.has-image {
+	background-image: var(--brand-img);
+	background-size: cover;
+	background-position: center;
+}
+
 .modal-brand img {
 	height: 48px;
 	max-width: 70%;
 	object-fit: contain;
+	filter: drop-shadow(0 2px 12px rgba(0, 0, 0, .8));
 }
 
 .modal-brand .modal-brand-title {
-	font-size: 26px;
-	font-weight: 800;
+	font-family: "Nominee", "Hanken Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+	font-size: 24px;
+	font-weight: 950;
 	color: #fff;
+	text-shadow: 0 2px 12px rgba(0, 0, 0, .8);
 }
 
 .modal-body {
@@ -1253,14 +1284,24 @@ a:hover .logo {
 
 .modal-body h1 {
 	margin: 0 0 10px 0;
-	font-size: 26px;
-	font-weight: 700;
-	letter-spacing: -0.01em;
+	font-family: "Nominee", "Hanken Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+	font-size: 24px;
+	font-weight: 950; /* Nominee Black Extended */
+	line-height: 1.15;
+	letter-spacing: 0;
 	color: #fff;
 }
 
 .modal-body .tl-meta {
-	margin-bottom: 24px;
+	margin-bottom: 32px;
+}
+
+/* Pages that hold more than one case study (CBT Nuggets, Google) get a
+   rule and extra air before each subsequent one */
+.modal-body h1:not(:first-of-type) {
+	margin-top: 72px;
+	padding-top: 56px;
+	border-top: 1px solid rgba(255, 255, 255, .1);
 }
 
 .modal-body p {
@@ -1269,14 +1310,176 @@ a:hover .logo {
 	font-weight: 500;
 	line-height: 1.55;
 	color: #CCC;
-	margin: 0 0 18px 0;
+	margin: 0 0 32px 0;
 }
 
-.modal-body img {
+/* Full-bleed rectangles get a hairline inner border; images that expose
+   their alpha (cut-outs, letterboxed art) are marked .alpha and skip it */
+.modal-body img,
+.modal-body video {
 	display: block;
 	width: 100%;
 	border-radius: 12px;
-	margin: 8px 0 12px 0;
+	margin: 0 0 32px 0;
+	/* outline (not border) so the hairline paints ON the image's own edge
+	   pixels rather than framing it and shrinking the artwork */
+	outline: 1px solid rgba(255, 255, 255, .1);
+	outline-offset: -1px;
+}
+
+.modal-body img.alpha {
+	outline: 0;
+	border-radius: 0;
+}
+
+/* Case-study layouts carried over from the Figma mockup */
+
+/* section frames sit 20px inside the 32px column rhythm */
+.modal-body h2 {
+	padding-top: 20px;
+}
+
+/* a ghosted arrow drops between sections to carry the eye forward */
+.modal-body h2:not(:first-of-type)::before {
+	content: "";
+	display: block;
+	width: 23px;
+	height: 58px;
+	margin: 8px auto 40px auto;
+	background: url("images/arrow.svg") center / contain no-repeat;
+	opacity: .1;
+}
+
+/* dates / location line under the case-study title */
+.case-meta {
+	font-family: var(--mono);
+	font-size: 12px;
+	font-weight: 700;
+	letter-spacing: .06em;
+	text-transform: uppercase;
+	color: var(--muted);
+	margin: 0 0 32px 0;
+}
+
+.modal-body .case-meta {
+	color: #EEE;
+}
+
+.case-meta .sep {
+	color: var(--hero-accent);
+}
+
+/* two images side by side */
+.modal-body .grid2 {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 16px;
+	align-items: start;
+	margin-bottom: 32px;
+}
+
+/* collage: the second image overlaps the first, offset right */
+.modal-body .stack {
+	margin-bottom: 32px;
+}
+
+/* bottom layer sits left, narrower than the column */
+.modal-body .stack img:first-child {
+	width: 624px;
+	max-width: 100%;
+	margin-right: auto;
+}
+
+.modal-body .stack .over {
+	position: relative;
+	width: 82%;
+	margin: -9% 0 0 auto;
+	box-shadow: 0 24px 60px -24px rgba(0, 0, 0, .9);
+}
+
+.modal-body .grid2 img,
+.modal-body .stack img {
+	margin: 0;
+}
+
+@media (max-width: 600px) {
+	.modal-body .grid2 {
+		grid-template-columns: 1fr;
+	}
+
+	.modal-body .stack .over {
+		width: 100%;
+		margin: 16px 0 0 0;
+	}
+}
+
+/* videos share the image treatment on the light standalone pages too */
+.img {
+	width: 100%;
+}
+
+/* --- video mute toggle --- */
+
+.video-wrap {
+	position: relative;
+	margin-bottom: 32px;
+}
+
+.modal-body .video-wrap video {
+	margin-bottom: 0;
+}
+
+.video-mute {
+	position: absolute;
+	right: 12px;
+	bottom: 12px;
+	width: 32px;
+	height: 32px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 0;
+	border-radius: 50%;
+	background: rgba(0, 0, 0, .45);
+	-webkit-backdrop-filter: blur(6px);
+	backdrop-filter: blur(6px);
+	border: 1px solid rgba(255, 255, 255, .15);
+	opacity: .5;
+	cursor: pointer;
+	transition: opacity .3s, background-color .3s;
+}
+
+.video-wrap:hover .video-mute,
+.video-mute:focus-visible {
+	opacity: 1;
+}
+
+.video-mute:hover {
+	background: rgba(0, 0, 0, .7);
+}
+
+.video-mute svg {
+	display: block;
+	width: 15px;
+	height: 15px;
+	fill: #FFF;
+}
+
+.video-mute .icon-on {
+	display: none;
+}
+
+.video-mute.on .icon-on {
+	display: block;
+}
+
+.video-mute.on .icon-off {
+	display: none;
+}
+
+/* a captioned image hugs its caption */
+.modal-body img:has(+ .fig) {
+	margin-bottom: 12px;
 }
 
 .modal-body .fig {
@@ -1284,7 +1487,7 @@ a:hover .logo {
 	color: rgba(255, 255, 255, .45);
 	text-align: center;
 	line-height: 1.6;
-	margin-bottom: 28px;
+	margin-bottom: 32px;
 }
 
 .modal-body a,
@@ -1304,11 +1507,47 @@ a:hover .logo {
 	color: #EEE;
 }
 
-.modal-body h2 {
-	font-size: 18px;
+/* Emphasized takeaway lines carried over from the case-study decks */
+.key {
+	color: var(--accent);
+	font-weight: 600;
+}
+
+.modal-body .key {
+	font-family: var(--mono);
+	font-size: 14px;
 	font-weight: 700;
+	line-height: 20px;
+	color: #FFF;
+	margin: 0 0 32px 0;
+}
+
+.modal-body ul {
+	margin: 0 0 32px 0;
+	padding-left: 20px;
+}
+
+.modal-body li {
+	font-family: var(--mono);
+	font-size: 14px;
+	font-weight: 500;
+	line-height: 20px;
+	color: #CCC;
+	margin-bottom: 6px;
+}
+
+.modal-body li::marker {
+	color: currentColor;
+}
+
+.modal-body h2 {
+	font-family: "Nominee", "Hanken Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+	font-size: 18px;
+	font-weight: 950; /* Nominee Black Extended */
+	line-height: 1.2;
+	letter-spacing: 0;
 	color: #fff;
-	margin: 28px 0 10px 0;
+	margin: 32px 0 12px 0;
 }
 
 @media (max-width: 600px) {
@@ -1409,6 +1648,11 @@ a:hover .logo {
 
 	.cue-chevron {
 		animation: none;
+	}
+
+	.dark-page::before,
+	.hero-ambience {
+		transform: none;
 	}
 
 	.timeline.sync .tl-card {
