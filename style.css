@@ -777,15 +777,17 @@ a:hover .logo {
 }
 
 @media (max-width: 880px) {
-	/* Bubble stacks above the avatar instead of floating beside it */
+	/* Bubble drops below the identity block, between the social icons
+	   and the scroll cue — and squares up to an even radius at this width */
 	.hero-bubble {
 		position: relative;
 		left: auto;
 		bottom: auto;
-		order: -1;
-		margin: 0 auto 24px auto;
+		order: 1;
+		margin: 32px auto 0 auto;
 		width: min(420px, 100%);
 		padding: 18px 20px;
+		border-radius: 24px;
 	}
 
 	.hero {
@@ -811,9 +813,14 @@ a:hover .logo {
 		margin-bottom: 18px;
 	}
 
+	/* trim vertical space: the chevron alone carries the scroll cue, and
+	   the sign-off line is redundant with the email icon just above */
 	.cue-label {
-		font-size: 10px;
-		letter-spacing: .18em;
+		display: none;
+	}
+
+	.hero-bubble p:last-child {
+		display: none;
 	}
 }
 
@@ -895,11 +902,6 @@ a:hover .logo {
 
 .topbar-social a {
 	filter: drop-shadow(0 0 7px rgba(182, 141, 80, .5));
-}
-
-.topbar-social .hero-icon {
-	width: 16px;
-	height: 16px;
 }
 
 .work {
@@ -1215,7 +1217,9 @@ a:hover .logo {
 	justify-content: center;
 	padding: 0;
 	border-radius: 50%;
-	background: rgba(255, 255, 255, .08);
+	background: rgba(20, 20, 20, .55);
+	-webkit-backdrop-filter: blur(12px);
+	backdrop-filter: blur(12px);
 	border: 1px solid rgba(255, 255, 255, .1);
 	cursor: pointer;
 	transition: background-color .3s;
@@ -1241,6 +1245,8 @@ a:hover .logo {
 	display: flex;
 	align-items: center;
 	justify-content: center;
+	box-sizing: border-box;
+	padding: 0 40px;
 	min-height: 300px;
 	background: rgba(0, 0, 0, .5);
 	border-radius: 21px;
@@ -1256,10 +1262,15 @@ a:hover .logo {
 }
 
 .modal-brand img {
-	height: 48px;
-	max-width: 70%;
+	/* logos run at 400px wide, shrinking to fit the padded band on
+	   narrower screens rather than clipping */
+	width: 400px;
+	max-width: 100%;
+	height: auto;
+	/* stacked lockups would otherwise tower over the wide ones at 400px;
+	   object-fit keeps the aspect ratio inside the capped box */
+	max-height: 100px;
 	object-fit: contain;
-	filter: drop-shadow(0 2px 12px rgba(0, 0, 0, .8));
 }
 
 .modal-brand .modal-brand-title {
@@ -1562,6 +1573,31 @@ a:hover .logo {
 	.modal-body {
 		padding: 22px 20px 32px 20px;
 	}
+
+	/* the plate can crop, the logo can't — give it room and cap its size */
+	.modal-brand {
+		min-height: 200px;
+		padding: 0 28px;
+	}
+
+	.modal-brand .modal-brand-title {
+		font-size: 20px;
+	}
+
+	/* keep the close button reachable through long case studies:
+	   a zero-height sticky dock (fixed would be trapped by the modal's
+	   own backdrop-filter, which makes it a containing block) */
+	.modal-close-dock {
+		position: sticky;
+		top: 16px;
+		height: 0;
+		z-index: 3;
+	}
+
+	.modal-close-dock .modal-close {
+		top: 0;
+		right: 12px;
+	}
 }
 
 .tl-end {
@@ -1605,14 +1641,13 @@ a:hover .logo {
 		margin: 0 0 0 48px;
 	}
 
-	/* Single column: every card flies out from the line on the left */
+	/* Single column: cards just brighten as the fill reaches them —
+	   the fly-out travel reads as noise at this width */
+	.timeline.sync .tl-card,
+	.timeline.sync .side-r .tl-card,
 	.timeline.sync .side-l .tl-card {
-		transform: translateX(-28px) scale(.96);
-		transform-origin: left center;
-	}
-
-	.timeline.sync .tl-item.lit .tl-card {
 		transform: none;
+		transition: opacity .55s cubic-bezier(.16, 1, .3, 1);
 	}
 
 	.work {

@@ -15,9 +15,9 @@
 		<link rel="icon" href="favicon.png" type="image/png">
 		<link rel="apple-touch-icon" href="apple-touch-icon.png">
 		<link rel="preload" href="fonts/HankenGrotesk-Variable.woff2" as="font" type="font/woff2" crossorigin>
-		<link rel="stylesheet" href="style.css?v=20260827au" type="text/css">
+		<link rel="stylesheet" href="style.css?v=20260827bf" type="text/css">
 		<script src="theme.js"></script>
-		<script src="hero.js?v=20260827au" defer></script>
+		<script src="hero.js?v=20260827bf" defer></script>
 	</head>
 
 	<body class="dark-page">
@@ -119,7 +119,7 @@
 					<li class="tl-item side-l">
 						<span class="tl-node"></span>
 						<article class="tl-card sm">
-							<h2 class="tl-title"><a href="mockfolio.html">Mockfol.io</a></h2>
+							<a class="tl-logo" href="mockfolio.html"><img src="images/brands/mockfolio.svg" alt="Mockfol.io"></a>
 							<p class="tl-meta">Side Project <span class="sep">&bull;</span> Feb 2017</p>
 							<p class="tl-desc">A presentation tool that turns design files into beautiful client-ready showcases.</p>
 							<a class="tl-btn" href="mockfolio.html">View Project</a>
@@ -226,9 +226,11 @@
 
 		<div class="modal-overlay" id="modalOverlay" hidden>
 			<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Project details">
-				<button class="modal-close" id="modalClose" type="button" aria-label="Close">
-					<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M6.4 5 12 10.6 17.6 5 19 6.4 13.4 12l5.6 5.6-1.4 1.4-5.6-5.6L6.4 19 5 17.6 10.6 12 5 6.4z"/></svg>
-				</button>
+				<div class="modal-close-dock">
+					<button class="modal-close" id="modalClose" type="button" aria-label="Close">
+						<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M6.4 5 12 10.6 17.6 5 19 6.4 13.4 12l5.6 5.6-1.4 1.4-5.6-5.6L6.4 19 5 17.6 10.6 12 5 6.4z"/></svg>
+					</button>
+				</div>
 				<div class="modal-brand" id="modalBrand"></div>
 				<div class="modal-body" id="modalBody"></div>
 			</div>

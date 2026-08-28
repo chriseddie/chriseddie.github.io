@@ -79,9 +79,10 @@
 					brand.style.removeProperty("--brand-img");
 					brand.classList.remove("has-image");
 				}
-				// the header art already carries the branding — only fall back
-				// to the timeline logo/title when a page has no header image
-				if (data.header) {
+				// plates in images/headers/ are backgrounds only, so the logo
+				// rides on top; older headers bake the branding in and stand alone
+				var plate = data.header && data.header.indexOf("images/headers/") === 0;
+				if (data.header && !plate) {
 					/* header art stands alone */
 				} else if (logo) {
 					brand.appendChild(logo.cloneNode(true));
@@ -387,6 +388,9 @@
 
 		var words = [];
 		wrapWords(bubble, words);
+		// skip anything the layout hides (e.g. the sign-off line on mobile)
+		// so the caret doesn't stall on words nobody can see
+		words = words.filter(function (w) { return w.getClientRects().length > 0; });
 		bubble.classList.add("typing", "hidden");
 		var waveEl = bubble.querySelector(".bubble-wave");
 
