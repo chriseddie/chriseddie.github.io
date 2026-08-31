@@ -1273,6 +1273,15 @@ a:hover .logo {
 	object-fit: contain;
 }
 
+/* Portrait lockups run at their own height rather than the wide cap,
+   which would shrink them to a sliver of the band */
+.modal-brand img.stacked {
+	width: auto;
+	max-width: 100%;
+	height: 162px;
+	max-height: none;
+}
+
 .modal-brand .modal-brand-title {
 	font-family: "Nominee", "Hanken Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 	font-size: 24px;
@@ -1578,6 +1587,11 @@ a:hover .logo {
 	.modal-brand {
 		min-height: 200px;
 		padding: 0 28px;
+	}
+
+	/* the shorter band needs the stacked lockup to come down with it */
+	.modal-brand img.stacked {
+		height: 136px;
 	}
 
 	.modal-brand .modal-brand-title {

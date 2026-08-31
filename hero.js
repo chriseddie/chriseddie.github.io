@@ -85,7 +85,15 @@
 				if (data.header && !plate) {
 					/* header art stands alone */
 				} else if (logo) {
-					brand.appendChild(logo.cloneNode(true));
+					var mark = logo.cloneNode(true);
+					// a brand can swap in a stacked lockup for the taller band
+					var stack = mark.getAttribute("data-brand-stack");
+					if (stack) {
+						mark.setAttribute("src", stack);
+						mark.removeAttribute("data-brand-stack");
+						mark.classList.add("stacked");
+					}
+					brand.appendChild(mark);
 				} else if (title) {
 					var t = document.createElement("span");
 					t.className = "modal-brand-title";
